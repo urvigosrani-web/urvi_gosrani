@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urvi Gosrani - Marketing Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 2rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s;
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23667eea;stop-opacity:0.1" /><stop offset="100%" style="stop-color:%23764ba2;stop-opacity:0.1" /></linearGradient></defs><path fill="url(%23grad)" d="M0,300 Q300,100 600,300 T1200,300 L1200,600 L0,600 Z" /></svg>');
+            opacity: 0.3;
+            animation: wave 15s ease-in-out infinite;
+        }
+
+        .hero-content {
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideInDown 1s ease-out;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1s forwards;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 70%;
+            animation-delay: 4s;
+        }
+
+        .shape:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 40%;
+            left: 50%;
+            animation-delay: 1s;
+        }
+
+        .shape:nth-child(5) {
+            width: 90px;
+            height: 90px;
+            bottom: 30%;
+            right: 40%;
+            animation-delay: 3s;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1s;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            animation: slideInLeft 1s;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #555;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .about-text p:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .about-text p:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .about-text p:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            transition: all 0.3s;
+            animation: fadeInUp 1s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.3s;
+            animation: fadeIn 1s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .skill-tag:hover::before {
+            left: 100%;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            animation: fadeInUp 1s;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+
+        .project-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .company-logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+
+        .company-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .project-card:hover .company-logo {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay span {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transform: translateY(20px);
+            transition: transform 0.4s;
+        }
+
+        .project-card:hover .project-overlay span {
+            transform: translateY(0);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .project-card:hover .project-title {
+            color: #667eea;
+        }
+
+        .project-role {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            background: #f0f0f0;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #555;
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Instagram Gallery Section */
+        .gallery-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .instagram-post {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            cursor: pointer;
+            animation: fadeInUp 1s;
+            aspect-ratio: 1;
+            background: #fff;
+        }
+
+        .instagram-post:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .instagram-post img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .post-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .instagram-post:hover .post-overlay {
+            transform: translateY(0);
+        }
+
+        .post-overlay p {
+            color: white;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Video Showcase Section */
+        .video-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .video-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            background: #000;
+            aspect-ratio: 9/16;
+            animation: fadeInUp 1s;
+        }
+
+        .video-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #667eea;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .video-card:hover .play-button {
+            transform: translate(-50%, -50%) scale(1.2);
+            background: white;
+        }
+
+        /* Brand Partners Section */
+        .brand-partners {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+
+        .brand-logo {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.3s;
+            padding: 1rem;
+        }
+
+        .brand-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .brand-logo img {
+            max-width: 100%;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .testimonial-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .testimonial-section h2 {
+            color: white;
+            -webkit-text-fill-color: white;
+        }
+
+        .testimonial-section h2::after {
+            background: white;
+        }
+
+        .testimonial {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s;
+        }
+
+        .testimonial p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-link::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .contact-link:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .contact-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .work-grid, .instagram-grid, .video-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .brands-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            padding: 3rem;
+            width: 80%;
+            max-width: 800px;
+            background: white;
+            border-radius: 20px;
+            animation: fadeInUp 0.5s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            position: absolute;
+            right: 2rem;
+            top: 1rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close:hover {
+            color: #333;
+            transform: rotate(90deg);
+        }
+
+        .modal h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .modal-achievements {
+            margin-top: 2rem;
+        }
+
+        .modal-achievements li {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            color: #555;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .modal-achievements li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 2rem;
+            color: white;
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">UG</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="hero-content">
+            <h1>URVI GOSRANI</h1>
+            <p>Marketing Strategist | Social Media Expert | Content Creator</p>
+            <a href="#work" class="cta-button">View My Work</a>
+        </div>
+        <div class="scroll-indicator"></div>
+    </div>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Hi! I'm Urvi, a marketing professional pursuing my Master's in Marketing at Syracuse University's Whitman School of Management. I specialize in social media strategy, content creation, and brand storytelling.</p>
+                    <p>With experience at prestigious brands like ELLE Magazine, The Clearly Collective, and leading influencer marketing platforms, I bring a data-driven approach to creative marketing.</p>
+                    <p>I'm passionate about creating engaging content that drives results and building authentic connections between brands and their audiences.</p>
+                </div>
+                <div class="stats">
+                    <div class="stat-card" style="animation-delay: 0.1s;">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Social Media Assets</div>
+                    </div>
+                    <div class="stat-card" style="animation-delay: 0.2s;">
+                        <div class="stat-number">70+</div>
+                        <div class="stat-label">Brand Decks Created</div>
+                    </div>
+                    <div class="stat-card" style="animation-delay: 0.3s;">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Events Promoted</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-tag" style="animation-delay: 0.1s;">Social Media Marketing</div>
+                <div class="skill-tag" style="animation-delay: 0.2s;">Content Creation</div>
+                <div class="skill-tag" style="animation-delay: 0.3s;">Video Editing</div>
+                <div class="skill-tag" style="animation-delay: 0.4s;">Brand Strategy</div>
+                <div class="skill-tag" style="animation-delay: 0.5s;">Canva</div>
+                <div class="skill-tag" style="animation-delay: 0.6s;">Adobe Creative Suite</div>
+                <div class="skill-tag" style="animation-delay: 0.7s;">Google Ads</div>
+                <div class="skill-tag" style="animation-delay: 0.8s;">Meta Business Suite</div>
+                <div class="skill-tag" style="animation-delay: 0.9s;">Marketing Analytics</div>
+                <div class="skill-tag" style="animation-delay: 1s;">Influencer Marketing</div>
+                <div class="skill-tag" style="animation-delay: 1.1s;">SEO/SEM</div>
+                <div class="skill-tag" style="animation-delay: 1.2s;">Campaign Development</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work">
+        <div class="container">
+            <h2>Featured Work</h2>
+            <div class="work-grid">
+                <div class="project-card" onclick="openModal('clearly')">
+                    <div class="project-image" style="background: linear-gradient(rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3)), #71b8a5;">
+                        <div class="company-logo">
+                            <img src="https://static.wixstatic.com/media/e15d4b_e35c2ec89ae54c059d5a97ab3e01db63~mv2.png" alt="The Clearly Collective">
+                        </div>
+                        <div class="project-overlay">
+                            <span>Click to View Details</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">The Clearly Collective</div>
+                        <div class="project-role">Social Media Intern</div>
+                        <div class="project-description">Created 100+ high-performing social media assets including posts, reels, and video content supporting brand storytelling across Instagram.</div>
+                        <div class="project-tags">
+                            <span class="tag">Instagram</span>
+                            <span class="tag">Content Creation</span>
+                            <span class="tag">Video Editing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('wwib')">
+                    <div class="project-image" style="background: linear-gradient(rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3)), #667eea;">
+                        <div class="company-logo">
+                            <img src="https://whitman.syracuse.edu/wp-content/uploads/2023/09/WWiB-logo.png" alt="Whitman Women in Business">
+                        </div>
+                        <div class="project-overlay">
+                            <span>Click to View Details</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">Whitman Women in Business</div>
+                        <div class="project-role">Social Media VP</div>
+                        <div class="project-description">Spearheaded social media strategy, creating cohesive Instagram campaigns that promoted 15+ member events and increased engagement.</div>
+                        <div class="project-tags">
+                            <span class="tag">Strategy</span>
+                            <span class="tag">Campaign Planning</span>
+                            <span class="tag">Analytics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('elle')">
+                    <div class="project-image" style="background: linear-gradient(rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3)), #000000;">
+                        <div class="company-logo">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Elle_magazine_logo.svg/1200px-Elle_magazine_logo.svg.png" alt="ELLE Magazine">
+                        </div>
+                        <div class="project-overlay">
+                            <span>Click to View Details</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">ELLE Magazine India</div>
+                        <div class="project-role">Sales Intern</div>
+                        <div class="project-description">Created 70+ sponsor decks for flagship events, securing luxury brand partnerships with Sephora, Nike, Amazon, and Vespa.</div>
+                        <div class="project-tags">
+                            <span class="tag">Brand Partnerships</span>
+                            <span class="tag">Presentations</span>
+                            <span class="tag">Luxury Marketing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('goma')">
+                    <div class="project-image" style="background: linear-gradient(rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3)), #71b8a5;">
+                        <div class="company-logo" style="background: #1a5490;">
+                            <img src="https://gomacleantech.com/wp-content/uploads/2023/09/Goma-CleanTech-Logo-White.png" alt="Goma Group">
+                        </div>
+                        <div class="project-overlay">
+                            <span>Click to View Details</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">Goma Group</div>
+                        <div class="project-role">Marketing Intern</div>
+                        <div class="project-description">Designed marketing materials and LinkedIn content for real estate development projects using Canva.</div>
+                        <div class="project-tags">
+                            <span class="tag">Canva</span>
+                            <span class="tag">LinkedIn</span>
+                            <span class="tag">B2B Marketing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('travel')">
+                    <div class="project-image" style="background: linear-gradient(rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800') center/cover;">
+                        <div class="company-logo" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <span style="color: white; font-size: 2rem; font-weight: bold;">📷</span>
+                        </div>
+                        <div class="project-overlay">
+                            <span>Click to View Details</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">@_urveye</div>
+                        <div class="project-role">Personal Travel Page</div>
+                        <div class="project-description">Personal Instagram showcasing travel video editing skills and creative storytelling through reels and visual content.</div>
+                        <div class="project-tags">
+                            <span class="tag">Video Editing</span>
+                            <span class="tag">Passion Project</span>
+                            <span class="tag">Storytelling</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('popcorn')">
+                    <div class="project-image" style="background: linear-gradient(rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3)), #ff6b6b;">
+                        <div class="company-logo">
+                            <img src="https://media.licdn.com/dms/image/v2/C4D0BAQHWFZWcbW2U5Q/company-logo_200_200/company-logo_200_200/0/1631303695542?e=2147483647&v=beta&t=Ip8_q0XBtAP4KpZOQrQCjyHyJQZIkQpWDOOwHy60aDI" alt="The Popcorn Media">
+                        </div>
+                        <div class="project-overlay">
+                            <span>Click to View Details</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">The Popcorn Media</div>
+                        <div class="project-role">Business Development Intern</div>
+                        <div class="project-description">Contributed to influencer marketing campaigns for India's leading influencer marketing platform.</div>
+                        <div class="project-tags">
+                            <span class="tag">Influencer Marketing</span>
+                            <span class="tag">Research</span>
+                            <span class="tag">Client Relations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2>Content Gallery</h2>
+            <p style="text-align: center; font-size: 1.1rem; color: #666; margin-bottom: 2rem;">A showcase of my social media work and creative content</p>
+            
+            <h3 style="margin-top: 3rem; margin-bottom: 2rem; text-align: center; color: #667eea;">Instagram Posts</h3>
+            <div class="instagram-grid">
+                <div class="instagram-post">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Product Photography">
+                    <div class="post-overlay">
+                        <p>📸 Product styling & brand aesthetics for lifestyle brands</p>
+                    </div>
+                </div>
+                <div class="instagram-post">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600" alt="Event Coverage">
+                    <div class="post-overlay">
+                        <p>🎉 Event coverage & community engagement content</p>
+                    </div>
+                </div>
+                <div class="instagram-post">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" alt="Brand Collaboration">
+                    <div class="post-overlay">
+                        <p>✨ Influencer collaborations & partnership content</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 4rem; margin-bottom: 2rem; text-align: center; color: #667eea;">Video Editing Portfolio</h3>
+            <div class="video-showcase">
+                <div class="video-card">
+                    <div class="video-placeholder">
+                        <div>
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🎬</div>
+                            <div>Hot Air Balloon Adventure</div>
+                            <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">Travel Reel | @_urveye</div>
+                        </div>
+                    </div>
+                    <div class="play-button">▶</div>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">
+                        <div>
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🎥</div>
+                            <div>European Streets Montage</div>
+                            <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">Travel Reel | @_urveye</div>
+                        </div>
+                    </div>
+                    <div class="play-button">▶</div>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">
+                        <div>
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">📱</div>
+                            <div>Brand Campaign Reel</div>
+                            <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">The Clearly Collective</div>
+                        </div>
+                    </div>
+                    <div class="play-button">▶</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="brand-partners">
+        <div class="container">
+            <h2>Brands I've Worked With</h2>
+            <div class="brands-grid">
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Elle_magazine_logo.svg/1200px-Elle_magazine_logo.svg.png" alt="ELLE">
+                </div>
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Sephora_logo.svg/2560px-Sephora_logo.svg.png" alt="Sephora">
+                </div>
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Logo_NIKE.svg/2560px-Logo_NIKE.svg.png" alt="Nike">
+                </div>
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/2560px-Amazon_logo.svg.png" alt="Amazon">
+                </div>
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Vespa-Logo.svg/2560px-Vespa-Logo.svg.png" alt="Vespa">
+                </div>
+                <div class="brand-logo">
+                    <img src="https://whitman.syracuse.edu/wp-content/uploads/2023/09/WWiB-logo.png" alt="WWiB">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial-section">
+        <div class="container">
+            <h2>What People Say</h2>
+            <div class="testimonial">
+                <p>"Urvi's creative approach to social media marketing and her ability to craft engaging content consistently exceeded our expectations. Her work drove meaningful engagement and helped us connect with our audience authentically."</p>
+                <div class="testimonial-author">— Marketing Team Lead</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;">I'm always open to new opportunities and collaborations!</p>
+            <div class="contact-links">
+                <a href="mailto:urvigos@gmail.com" class="contact-link">📧 Email Me</a>
+                <a href="https://linkedin.com/in/urvigosrani" target="_blank" class="contact-link">💼 LinkedIn</a>
+                <a href="https://instagram.com/_urveye" target="_blank" class="contact-link">📸 Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Urvi Gosrani. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">Designed with passion for storytelling ✨</p>
+    </footer>
+
+    <!-- Modals -->
+    <div id="clearlyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('clearly')">&times;</span>
+            <h3>The Clearly Collective</h3>
+            <p><strong>Role:</strong> Social Media Intern (June 2025 - August 2025)</p>
+            <div class="modal-achievements">
+                <h4>Key Achievements:</h4>
+                <ul>
+                    <li>Created and published 100+ high-performing social media assets including posts, reels, and video content</li>
+                    <li>Supported brand storytelling and product launches across Instagram platform</li>
+                    <li>Conducted daily trend research and managed content calendars</li>
+                    <li>Edited short and long-form video content optimized for engagement</li>
+                    <li>Supported influencer collaborations and partner campaigns that drove measurable audience growth</li>
+                </ul>
+                <p style="margin-top: 1.5rem;"><strong>Instagram:</strong> <a href="https://instagram.com/theclearlycollective" target="_blank" style="color: #667eea;">@theclearlycollective</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="wwibModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('wwib')">&times;</span>
+            <h3>Whitman Women in Business</h3>
+            <p><strong>Role:</strong> Social Media VP (January 2025 - Present)</p>
+            <div class="modal-achievements">
+                <h4>Key Achievements:</h4>
+                <ul>
+                    <li>Spearheaded social media strategy and content planning</li>
+                    <li>Increased engagement by creating cohesive Instagram campaigns</li>
+                    <li>Promoted 15+ member events, speaker series, and community initiatives</li>
+                    <li>Developed and executed monthly content calendars with cross-functional collaboration</li>
+                    <li>Analyzed performance metrics to refine posting strategy and optimize timing</li>
+                </ul>
+                <p style="margin-top: 1.5rem;"><strong>Instagram:</strong> <a href="https://instagram.com/wwibgrad" target="_blank" style="color: #667eea;">@wwibgrad</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="elleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('elle')">&times;</span>
+            <h3>ELLE Magazine India</h3>
+            <p><strong>Role:</strong> Sales Intern (July 2023 - December 2023)</p>
+            <div class="modal-achievements">
+                <h4>Key Achievements:</h4>
+                <ul>
+                    <li>Created 70+ sponsor decks for flagship ELLE events</li>
+                    <li>Secured luxury brand partnerships with global brands</li>
+                    <li>Coordinated branded content and social media collaborations with Sephora, Nike, Amazon, and Vespa</li>
+                    <li>Managed end-to-end client coordination for multi-page Vespa print shoot</li>
+                    <li>Managed guest lists for high-profile fashion and lifestyle activations</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="gomaModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('goma')">&times;</span>
+            <h3>Goma Group</h3>
+            <p><strong>Role:</strong> Marketing Intern (May 2022 - June 2022)</p>
+            <div class="modal-achievements">
+                <h4>Key Achievements:</h4>
+                <ul>
+                    <li>Designed marketing materials and social media content using Canva</li>
+                    <li>Created LinkedIn posts and Instagram content for real estate development projects</li>
+                    <li>Supported campaign execution and marketing strategy development</li>
+                    <li>Developed email marketing materials for client outreach</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="travelModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('travel')">&times;</span>
+            <h3>@_urveye - Personal Travel Page</h3>
+            <p><strong>Type:</strong> Passion Project</p>
+            <div class="modal-achievements">
+                <h4>About This Project:</h4>
+                <ul>
+                    <li>Personal Instagram showcasing travel experiences and video editing skills</li>
+                    <li>Created engaging reels using InShot and mobile editing apps</li>
+                    <li>Demonstrated storytelling through visual content and creative transitions</li>
+                    <li>Featured locations: Hot air balloon rides, European streets, and scenic destinations</li>
+                    <li>Showcases my ability to create compelling content for personal branding</li>
+                </ul>
+                <p style="margin-top: 1.5rem;"><strong>Instagram:</strong> <a href="https://instagram.com/_urveye" target="_blank" style="color: #667eea;">@_urveye</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="popcornModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('popcorn')">&times;</span>
+            <h3>The Popcorn Media</h3>
+            <p><strong>Role:</strong> Business Development Intern (February 2024 - April 2024)</p>
+            <div class="modal-achievements">
+                <h4>Key Achievements:</h4>
+                <ul>
+                    <li>Contributed to influencer marketing campaigns for India's leading influencer marketing platform</li>
+                    <li>Researched brand partnership opportunities across various industries</li>
+                    <li>Supported client relationship management and campaign coordination</li>
+                    <li>Gained insights into influencer selection and campaign strategy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar effects on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Modal functions
+        function openModal(id) {
+            document.getElementById(id + 'Modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id + 'Modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .stat-card, .skill-tag, .instagram-post, .video-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(el);
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - scrolled / 700;
+            }
+        });
+
+        // Animate numbers in stat cards
+        const animateNumber = (element, target) => {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + '+';
+                }
+            }, 30);
+        };
+
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const number = entry.target.querySelector('.stat-number');
+                    const target = parseInt(number.textContent);
+                    animateNumber(number, target);
+                    statObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            statObserver.observe(card);
+        });
+
+        // Animate brand logos on scroll
+        const brandObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '0.6';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        });
+
+        document.querySelectorAll('.brand-logo').forEach(logo => {
+            logo.style.opacity = '0';
+            logo.style.transform = 'translateY(30px)';
+            logo.style.transition = 'opacity 0.5s, transform 0.5s';
+            brandObserver.observe(logo);
+        });
+    </script>
+</body>
+</html>
